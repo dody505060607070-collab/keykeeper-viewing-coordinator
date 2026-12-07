@@ -2,9 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { BrandWordmark } from "@/components/site/BrandWordmark";
 import { FileText, MapPinned, Search } from "lucide-react";
 
-import desktopHero from "@/assets/home-hero-desktop.jpg";
-
-import mobileHero from "@/assets/home-hero-mobile.jpg";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -46,25 +43,13 @@ export function HeroVideo({
         muted
         loop
         playsInline
-        poster={desktopHero}
-        preload="metadata"
+        preload="auto"
         onError={(event) => { event.currentTarget.style.display = "none"; }}
         className="absolute inset-0 -z-20 size-full object-cover object-center"
       >
         <source media="(max-width: 767px)" src="/videos/hero-mobile-dadb9199-9712-466d-bef7-34edee26d62f.mp4" type="video/mp4" />
         <source src="/videos/hero-desktop-71f2a0ec-1ce4-48a9-bdfa-54d4b1175f1c.mp4" type="video/mp4" />
       </video>
-      <picture aria-hidden className="pointer-events-none absolute inset-0 -z-30">
-        <source media="(max-width: 767px)" srcSet={mobileHero} />
-        <img
-          src={desktopHero}
-          alt=""
-          width={1920}
-          height={1080}
-          fetchPriority="high"
-          className="size-full object-cover object-center"
-        />
-      </picture>
       <span
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-to-b from-foreground/55 via-foreground/20 to-foreground/65"

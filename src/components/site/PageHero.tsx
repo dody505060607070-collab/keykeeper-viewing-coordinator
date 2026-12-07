@@ -34,25 +34,24 @@ export function PageHero({
 
   return (
     <section className={`relative isolate flex items-end overflow-hidden bg-foreground ${heights[height]}`}>
-      <img
+      {!video ? <img
         src={image}
         alt={title}
         width={1920}
         height={1080}
         fetchPriority="high"
         className="absolute inset-0 -z-20 size-full object-cover"
-      />
+      /> : null}
       {video ? (
         <video
           ref={videoRef}
           data-testid="page-background-video"
           src={video}
-          poster={image}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           onError={(event) => { event.currentTarget.style.display = "none"; }}
           aria-hidden
           className="absolute inset-0 -z-10 size-full object-cover"
