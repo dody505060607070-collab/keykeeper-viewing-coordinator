@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 type PageHeroProps = {
   image: string;
@@ -26,28 +26,38 @@ export function PageHero({
   children,
   height = "md",
 }: PageHeroProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    // A failed request can occur before React hydrates the server-rendered video.
+    if (videoRef.current?.error) videoRef.current.style.display = "none";
+  }, [video]);
+
   return (
     <section className={`relative isolate flex items-end overflow-hidden bg-foreground ${heights[height]}`}>
+      <img
+        src={image}
+        alt={title}
+        width={1920}
+        height={1080}
+        fetchPriority="high"
+        className="absolute inset-0 -z-20 size-full object-cover"
+      />
       {video ? (
         <video
+          ref={videoRef}
+          data-testid="page-background-video"
           src={video}
+          poster={image}
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
+          onError={(event) => { event.currentTarget.style.display = "none"; }}
           aria-hidden
           className="absolute inset-0 -z-10 size-full object-cover"
         />
-      ) : (
-        <img
-          src={image}
-          alt={title}
-          width={1920}
-          height={1080}
-          className="absolute inset-0 -z-10 size-full object-cover"
-        />
-      )}
+      ) : null}
 
       <div
         aria-hidden

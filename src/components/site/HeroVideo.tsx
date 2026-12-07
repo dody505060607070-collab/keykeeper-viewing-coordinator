@@ -3,10 +3,8 @@ import { BrandWordmark } from "@/components/site/BrandWordmark";
 import { FileText, MapPinned, Search } from "lucide-react";
 
 import desktopHero from "@/assets/home-hero-desktop.jpg";
-import desktopHeroVideo from "@/assets/hero-desktop.mp4.asset.json";
 
 import mobileHero from "@/assets/home-hero-mobile.jpg";
-import mobileHeroVideo from "@/assets/hero-mobile.mp4.asset.json";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -42,16 +40,19 @@ export function HeroVideo({
   return (
     <section className="relative isolate min-h-[760px] overflow-hidden bg-foreground md:min-h-[760px] lg:min-h-[calc(100svh-74px)]">
       <video
+        data-testid="page-background-video"
         aria-hidden
         autoPlay
         muted
         loop
         playsInline
+        poster={desktopHero}
         preload="metadata"
+        onError={(event) => { event.currentTarget.style.display = "none"; }}
         className="absolute inset-0 -z-20 size-full object-cover object-center"
       >
-        <source media="(max-width: 767px)" src={mobileHeroVideo.url} type="video/mp4" />
-        <source src={desktopHeroVideo.url} type="video/mp4" />
+        <source media="(max-width: 767px)" src="/videos/hero-mobile-dadb9199-9712-466d-bef7-34edee26d62f.mp4" type="video/mp4" />
+        <source src="/videos/hero-desktop-71f2a0ec-1ce4-48a9-bdfa-54d4b1175f1c.mp4" type="video/mp4" />
       </video>
       <picture aria-hidden className="pointer-events-none absolute inset-0 -z-30">
         <source media="(max-width: 767px)" srcSet={mobileHero} />

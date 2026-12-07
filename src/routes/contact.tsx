@@ -4,7 +4,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import heroImage from "@/assets/hero-contact.jpg";
-import heroVideo from "@/assets/video-city.mp4.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
@@ -54,7 +53,7 @@ function ContactPage() {
     <SiteLayout>
       <PageHero
         image={heroImage}
-        video={heroVideo.url}
+        video="/videos/video-city-05cf46ae-9995-4bb7-8ba9-cbcbbadd54ba.mp4"
         eyebrow="فريقنا في خدمتك"
         title="تواصل معنا"
         subtitle="فريقنا جاهز للرد على استفساراتك العقارية في بريدة عبر الهاتف أو واتساب أو البريد."

@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
 import heroImage from "@/assets/hero-rent.jpg";
-import heroVideo from "@/assets/video-rent.mp4.asset.json";
 import { PageHero } from "@/components/site/PageHero";
 import { BuildingCard } from "@/components/site/BuildingCard";
 import { PropertyGrid } from "@/components/site/PropertyCard";
@@ -81,7 +80,7 @@ function RentPage() {
     <SiteLayout>
       <PageHero
         image={heroImage}
-        video={heroVideo.url}
+        video="/videos/video-rent-60eb8933-8594-45eb-8b50-42c2d5844335.mp4"
         eyebrow="وحدات جاهزة للسكن والعمل"
         title="قسم الإيجار"
         subtitle="وحدات سكنية وتجارية جاهزة للإيجار في أحياء بريدة، محدّثة مباشرة من نظام إدارة العقارات لدينا."

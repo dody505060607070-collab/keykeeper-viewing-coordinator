@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
 import heroImage from "@/assets/hero-sale.jpg";
-import heroVideo from "@/assets/video-sale.mp4.asset.json";
 import { InstallmentCalculator } from "@/components/site/InstallmentCalculator";
 import { PageHero } from "@/components/site/PageHero";
 import { BuildingCard } from "@/components/site/BuildingCard";
@@ -82,7 +81,7 @@ function SalePage() {
     <SiteLayout>
       <PageHero
         image={heroImage}
-        video={heroVideo.url}
+        video="/videos/video-sale-10915f3e-11dd-40aa-a0ea-ec46bc6007b8.mp4"
         eyebrow="فرص استثمار وشراء"
         title="قسم البيع"
         subtitle="فرص شراء مدروسة في بريدة: فلل، أراضٍ، عمائر ومحلات — بمعلومات موثقة من ملاك حقيقيين."

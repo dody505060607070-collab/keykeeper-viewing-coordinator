@@ -42,3 +42,5 @@
 
 - [x] Contract PDF reader: correct Arabic name order, wrapped names/emails/labels, district; 87/87 contract files read without AI.
 - [x] Signed-in page checks as super admin, employee, owner and tenant.
+
+- [x] Bundle original website background videos for Hostinger; desktop/mobile playback and missing-video image fallback verified.
