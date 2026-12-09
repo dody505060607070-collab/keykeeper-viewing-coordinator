@@ -226,7 +226,7 @@ function SiteFooter() {
             rel="noopener noreferrer"
             className="underline-offset-2 hover:text-white/70 hover:underline"
           >
-            شركة ياثر للتقنية
+            شركة يثن للتقنية
           </a>
         </p>
       </div>
