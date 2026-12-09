@@ -221,12 +221,12 @@ function SiteFooter() {
         <p className="mt-3 text-[11px] text-white/40">
           تصميم وتطوير{" "}
           <a
-            href="https://abdelrahmanstudio.store/"
+            href="https://ythn.net/"
             target="_blank"
             rel="noopener noreferrer"
             className="underline-offset-2 hover:text-white/70 hover:underline"
           >
-            Abdelrahman Studio
+            شركة ياثر للتقنية
           </a>
         </p>
       </div>
